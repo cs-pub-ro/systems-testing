@@ -1,5 +1,5 @@
 from node import Node
-
+import unittest
 
 class Tree:
     """ Tree class for binary tree """
@@ -75,11 +75,42 @@ class Tree:
             self._printInorderTree(node.right)
 
     def _printPreorderTree(self, node):
-        # TODO
-        pass
+        if node is not None:
+            print(str(node.data) + " ")
+            self._printPreorderTree(node.left)
+            self._printPreorderTree(node.right)
 
     def _printPostorderTree(self, node):
-        # TODO
-        pass
+        if node is not None:
+            self._printPostorderTree(node.left)
+            self._printPostorderTree(node.right)
+            print(str(node.data) + " ")
 
 
+class TestTreeFind(unittest.TestCase):
+
+    def setUp(self):
+        self.tree = Tree()
+        self.tree.add(10)
+        self.tree.add(5)
+        self.tree.add(15)
+        self.tree.add(3)
+        self.tree.add(7)
+
+    def test_find_existing_root(self):
+        node = self.tree.find(10)
+        self.assertIsNotNone(node)
+        self.assertEqual(node.data, 10)
+
+    def test_find_existing_leaf(self):
+        node = self.tree.find(7)
+        self.assertIsNotNone(node)
+        self.assertEqual(node.data, 7)
+
+    def test_find_non_existing(self):
+        node = self.tree.find(999)
+        self.assertIsNone(node)
+
+
+if __name__ == "__main__":
+    unittest.main()
