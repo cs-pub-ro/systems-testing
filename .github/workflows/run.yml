@@ -17,4 +17,4 @@ jobs:
         shell: bash
         run: |
           cd laboratories/cicd-documentation
-          python3 main.py
+          python3 tree.py
