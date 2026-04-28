@@ -62,24 +62,66 @@ class Tree:
             return self._find(data, node.right)
 
     def deleteTree(self):
+        """Delete all nodes in the tree by removing the root reference
+        
+        Returns:
+            None
+        """
         self.root = None
 
     def printTree(self):
+        """Print all nodes in the tree using inorder traversal (Left -> Root -> Right)
+        
+        Outputs nodes in sorted order for a binary search tree.
+        
+        Returns:
+            None
+        """
         if self.root is not None:
             self._printInorderTree(self.root)
 
     def _printInorderTree(self, node):
+        """Print tree in inorder traversal (Left -> Root -> Right)
+        
+        For a binary search tree, this produces nodes in sorted order.
+        
+        Args:
+            node (Node): current node
+            
+        Returns:
+            None
+        """
         if node is not None:
             self._printInorderTree(node.left)
             print(str(node.data) + ' ')
             self._printInorderTree(node.right)
 
     def _printPreorderTree(self, node):
-        # TODO
-        pass
+        """Print tree in preorder traversal (Root -> Left -> Right)
+        
+        Args:
+            node (Node): current node
+            
+        Returns:
+            None
+        """
+        if node is not None:
+            print(str(node.data) + ' ')
+            self._printPreorderTree(node.left)
+            self._printPreorderTree(node.right)
 
     def _printPostorderTree(self, node):
-        # TODO
-        pass
+        """Print tree in postorder traversal (Left -> Right -> Root)
+        
+        Args:
+            node (Node): current node
+            
+        Returns:
+            None
+        """
+        if node is not None:
+            self._printPostorderTree(node.left)
+            self._printPostorderTree(node.right)
+            print(str(node.data) + ' ')
 
 

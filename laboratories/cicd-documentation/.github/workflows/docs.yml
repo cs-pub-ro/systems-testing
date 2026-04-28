@@ -1,0 +1,35 @@
+name: Generate Documentation
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      
+      - name: Install Doxygen
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y doxygen
+      
+      - name: Generate Doxyfile
+        run: |
+          cd ${{ github.workspace }}
+          doxygen -g Doxyfile
+      
+      - name: Run Doxygen
+        run: |
+          cd ${{ github.workspace }}
+          doxygen Doxyfile
+      
+      - name: Upload documentation artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: documentation
+          path: html/
